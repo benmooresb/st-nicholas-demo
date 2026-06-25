@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Link from 'next/link';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div>
+      {/* Hero */}
+      <section className="bg-stone-900 text-stone-100 py-24 px-6 text-center">
+        <p className="text-amber-400 uppercase tracking-widest text-sm mb-3">Welcome</p>
+        <h1 className="text-4xl sm:text-5xl font-bold mb-4">St. Nicholas Orthodox Church</h1>
+        <p className="text-stone-300 max-w-xl mx-auto mb-8 text-lg leading-relaxed">
+          A community rooted in the ancient faith — worship, fellowship, and service in the Orthodox Christian tradition.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/donate"
+            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Support Our Parish
+          </Link>
+          <Link
+            href="/campaign"
+            className="border border-stone-500 hover:border-amber-400 hover:text-amber-400 text-stone-300 font-semibold px-6 py-3 rounded-lg transition-colors"
           >
-            Documentation
-          </a>
+            View Campaign
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* About */}
+      <section className="max-w-4xl mx-auto px-6 py-16 grid sm:grid-cols-3 gap-8 text-center">
+        {[
+          { icon: '🕯️', title: 'Divine Liturgy', desc: 'Sundays at 9:30 AM. All are welcome to attend and witness the ancient worship of the Church.' },
+          { icon: '📖', title: 'Adult Catechesis', desc: 'Wednesday evenings exploring Orthodox theology, history, and spiritual life.' },
+          { icon: '🤲', title: 'Outreach', desc: 'Food pantry, prison ministry, and local community service rooted in love for neighbor.' },
+        ].map(({ icon, title, desc }) => (
+          <div key={title} className="bg-white rounded-xl shadow p-6">
+            <div className="text-4xl mb-3">{icon}</div>
+            <h2 className="font-semibold text-lg mb-2">{title}</h2>
+            <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* News */}
+      <section className="bg-amber-50 border-t border-amber-100 py-14 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold mb-6 text-stone-800">Parish News</h2>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {[
+              { date: 'June 15, 2026', title: 'Nativity of St. John the Forerunner', body: 'Join us for a festal Divine Liturgy followed by a parish meal. All are welcome.' },
+              { date: 'June 29, 2026', title: 'Feast of Holy Apostles Peter & Paul', body: "We celebrate the Apostles' fast and the feast of our holy patrons with Liturgy and procession." },
+              { date: 'July 4, 2026', title: 'Annual Stewardship Drive', body: 'Our summer stewardship campaign is underway. Your generosity sustains the parish year-round.' },
+              { date: 'July 12, 2026', title: 'Iconography Workshop', body: 'A two-day introduction to traditional Byzantine iconography, open to all skill levels.' },
+            ].map(({ date, title, body }) => (
+              <div key={title} className="bg-white rounded-lg shadow-sm p-5 border border-amber-100">
+                <p className="text-xs text-amber-700 font-medium mb-1 uppercase tracking-wide">{date}</p>
+                <h3 className="font-semibold text-stone-800 mb-1">{title}</h3>
+                <p className="text-stone-500 text-sm">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dev sandbox links */}
+      <section className="bg-stone-800 text-stone-300 py-10 px-6">
+        <div className="max-w-4xl mx-auto">
+          <p className="text-xs uppercase tracking-widest text-stone-500 mb-3">Developer Sandbox</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/api-playground" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">REST API Playground</Link>
+            <Link href="/js-api" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">JS API Demo</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
