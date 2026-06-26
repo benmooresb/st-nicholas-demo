@@ -1,4 +1,3 @@
-import Link from 'next/link';
 
 export default function HomePage() {
   return (
@@ -11,19 +10,24 @@ export default function HomePage() {
           A community rooted in the ancient faith — worship, fellowship, and service in the Orthodox Christian tradition.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link
+          <a
             href="/donate"
             className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
           >
             Support Our Parish
-          </Link>
-          <Link
+          </a>
+          <a
             href="/campaign"
             className="border border-stone-500 hover:border-amber-400 hover:text-amber-400 text-stone-300 font-semibold px-6 py-3 rounded-lg transition-colors"
           >
             View Campaign
-          </Link>
+          </a>
         </div>
+      </section>
+
+      {/* Goal Meter */}
+      <section className="max-w-3xl mx-auto px-6 py-10">
+        <a href="#XZVMLZVZ"></a>
       </section>
 
       {/* About */}
@@ -39,6 +43,11 @@ export default function HomePage() {
             <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
           </div>
         ))}
+      </section>
+
+      {/* Impact Slider */}
+      <section className="max-w-3xl mx-auto px-6 py-10">
+        <a href="#XNMTGYFS"></a>
       </section>
 
       {/* News */}
@@ -67,8 +76,8 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto">
           <p className="text-xs uppercase tracking-widest text-stone-500 mb-3">Developer Sandbox</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/api-playground" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">REST API Playground</Link>
-            <Link href="/js-api" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">JS API Demo</Link>
+            <a href="/api-playground" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">REST API Playground</a>
+            <a href="/js-api" className="text-sm bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">JS API Demo</a>
           </div>
         </div>
       </section>
