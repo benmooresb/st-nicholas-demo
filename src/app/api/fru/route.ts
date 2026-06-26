@@ -19,7 +19,7 @@ const ERROR_EXPLANATIONS: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  const { method = 'GET', path, body, livemode = true } = await req.json();
+  const { method = 'GET', path, body, livemode = true, extraHeaders = {} } = await req.json();
 
   const apiKey = process.env.FRU_API_KEY;
   if (!apiKey) {
@@ -30,13 +30,15 @@ export async function POST(req: NextRequest) {
   const url = `https://api.fundraiseup.com/v1${path}${sep}livemode=${livemode}`;
 
   const requestHeaders: Record<string, string> = {
-    'Authorization': `Bearer ${apiKey.slice(0, 8)}…`, // truncate key for display
+    'Authorization': `Bearer ${apiKey.slice(0, 8)}…`,
     'Content-Type': 'application/json',
+    ...extraHeaders,
   };
 
   const fetchHeaders: Record<string, string> = {
     'Authorization': `Bearer ${apiKey}`,
     'Content-Type': 'application/json',
+    ...extraHeaders,
   };
 
   const curl = [

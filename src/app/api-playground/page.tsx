@@ -155,11 +155,22 @@ export default function ApiPlaygroundPage() {
   const [path, setPath] = useState('/donations');
   const [body, setBody] = useState('');
   const [livemode, setLivemode] = useState(true);
+  const [extraHeaders, setExtraHeaders] = useState<{ key: string; value: string }[]>([]);
   const [result, setResult] = useState<ApiResult | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [activePreset, setActivePreset] = useState<string | null>('List Donations');
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
+
+  function addHeader() {
+    setExtraHeaders(h => [...h, { key: '', value: '' }]);
+  }
+  function removeHeader(i: number) {
+    setExtraHeaders(h => h.filter((_, idx) => idx !== i));
+  }
+  function updateHeader(i: number, field: 'key' | 'value', val: string) {
+    setExtraHeaders(h => h.map((row, idx) => idx === i ? { ...row, [field]: val } : row));
+  }
 
   function selectPreset(preset: Preset) {
     setMethod(preset.method);
@@ -181,7 +192,12 @@ export default function ApiPlaygroundPage() {
       const res = await fetch('/api/fru', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method, path, livemode, body: parsedBody }),
+        body: JSON.stringify({
+          method, path, livemode, body: parsedBody,
+          extraHeaders: Object.fromEntries(
+            extraHeaders.filter(h => h.key.trim()).map(h => [h.key.trim(), h.value.trim()])
+          ),
+        }),
       });
       const json: ApiResult = await res.json();
       setResult(json);
@@ -285,6 +301,34 @@ export default function ApiPlaygroundPage() {
             />
           </div>
         )}
+        {/* Extra headers */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-xs text-stone-400">Additional Headers</p>
+            <button onClick={addHeader} className="text-xs text-amber-700 hover:text-amber-600 font-medium">+ Add header</button>
+          </div>
+          {extraHeaders.length === 0 && (
+            <p className="text-xs text-stone-300 italic">None — click &quot;Add header&quot; to add e.g. <code className="bg-stone-100 px-1 rounded">If-None-Match</code></p>
+          )}
+          {extraHeaders.map((row, i) => (
+            <div key={i} className="flex gap-2 mb-2">
+              <input
+                value={row.key}
+                onChange={e => updateHeader(i, 'key', e.target.value)}
+                placeholder="Header name"
+                className="w-2/5 border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-mono"
+              />
+              <input
+                value={row.value}
+                onChange={e => updateHeader(i, 'value', e.target.value)}
+                placeholder="Value"
+                className="flex-1 border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-mono"
+              />
+              <button onClick={() => removeHeader(i)} className="text-stone-400 hover:text-red-500 text-xs px-2">✕</button>
+            </div>
+          ))}
+        </div>
+
         <div className="flex items-center justify-between">
           <button
             onClick={send}
