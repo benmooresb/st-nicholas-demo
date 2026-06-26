@@ -50,6 +50,11 @@ export default function HomePage() {
         <a href="#XNMTGYFS"></a>
       </section>
 
+      {/* Fundraisers Button */}
+      <section className="max-w-3xl mx-auto px-6 py-10">
+        <a href="#XWPSZDDV"></a>
+      </section>
+
       {/* News */}
       <section className="bg-amber-50 border-t border-amber-100 py-14 px-6">
         <div className="max-w-4xl mx-auto">
