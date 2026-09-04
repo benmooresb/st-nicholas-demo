@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 
-const ORG_CODE = process.env.NEXT_PUBLIC_FRU_ORG_CODE ?? 'AFNPYQHX';
+const ORG_CODE = process.env.NEXT_PUBLIC_FRU_ORG_CODE ?? 'AGRRNPFP';
 
 export default function FundraiseUpScript() {
   return (
