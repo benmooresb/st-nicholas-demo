@@ -1,11 +1,3 @@
-'use client';
-
-const CAMPAIGN_ID = 'FUNPJHYYJQG';
-
-function openCheckout() {
-  window.FundraiseUp?.openCheckout(CAMPAIGN_ID);
-}
-
 export default function DonatePage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
@@ -20,12 +12,12 @@ export default function DonatePage() {
         <p className="text-stone-500 text-sm mb-6">
           Support the day-to-day needs of the parish with a one-time or recurring gift.
         </p>
-        <button
-          onClick={openCheckout}
-          className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+        <a
+          href="#XUBHVVBE"
+          className="inline-block bg-amber-600 hover:bg-amber-500 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
         >
           Donate Now
-        </button>
+        </a>
       </section>
 
       {/* Specific fund buttons */}
@@ -39,12 +31,12 @@ export default function DonatePage() {
           <div key={label} className="bg-white rounded-xl shadow p-6 flex flex-col gap-3">
             <h3 className="font-semibold text-stone-800">{label}</h3>
             <p className="text-stone-500 text-sm flex-1">{desc}</p>
-            <button
-              onClick={openCheckout}
-              className="bg-stone-800 hover:bg-stone-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
+            <a
+              href="#XUBHVVBE"
+              className="inline-block bg-stone-800 hover:bg-stone-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
             >
               Give to {label}
-            </button>
+            </a>
           </div>
         ))}
       </section>
