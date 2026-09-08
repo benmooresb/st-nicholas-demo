@@ -32,6 +32,14 @@ export default function Nav() {
               {label}
             </a>
           ))}
+          <a
+            href="https://agrrnpfp.donorsupport.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 rounded transition-colors border border-stone-600 hover:border-amber-400 text-stone-300 hover:text-amber-400"
+          >
+            Donor Portal
+          </a>
         </nav>
       </div>
     </header>
