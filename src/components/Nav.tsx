@@ -6,6 +6,7 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/donate', label: 'Donate' },
   { href: '/campaign', label: 'Campaign' },
+  { href: '/campaign-embed-test', label: 'Embed Test' },
   { href: '/api-playground', label: 'API Playground' },
   { href: '/js-api', label: 'JS API Demo' },
 ];
