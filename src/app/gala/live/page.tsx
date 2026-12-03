@@ -61,9 +61,16 @@ function Confetti({ active }: { active: boolean }) {
 }
 
 // --- Ticker row ---
+function parseAmount(amount: string) {
+  return parseFloat(amount.replace(/,/g, ''));
+}
+
 function formatAmount(amount: string, currency: string) {
-  const num = parseFloat(amount);
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase(), maximumFractionDigits: 0 }).format(num);
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase(), minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(parseAmount(amount));
+}
+
+function formatTotal(n: number) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 }
 
 export default function GalaLivePage() {
@@ -76,6 +83,7 @@ export default function GalaLivePage() {
   const [confettiActive, setConfettiActive] = useState(false);
   const [pledgeName, setPledgeName] = useState('');
   const [pledgeAmount, setPledgeAmount] = useState('');
+  const [panelOpen, setPanelOpen] = useState(true);
 
   const seenIds = useRef<Set<string>>(new Set());
   const isOperator = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('operator');
@@ -89,7 +97,7 @@ export default function GalaLivePage() {
 
   // QR code
   useEffect(() => {
-    const url = window.location.origin + QR_PATH;
+    const url = window.location.origin.replace(/^http:/, 'https:') + QR_PATH;
     import('qrcode').then((QRCode) =>
       QRCode.toDataURL(url, { width: 220, margin: 1 }).then(setQrSrc)
     );
@@ -167,7 +175,7 @@ export default function GalaLivePage() {
 
   // Computed totals
   const visible = donations.filter((d) => !opState.hiddenIds.includes(d.id));
-  const apiTotal = visible.reduce((s, d) => s + parseFloat(d.amount), 0);
+  const apiTotal = visible.reduce((s, d) => s + parseAmount(d.amount), 0);
   const pledgeTotal = opState.pledges.reduce((s, p) => s + p.amount, 0);
   const total = apiTotal + pledgeTotal;
   const pct = Math.min((total / GOAL) * 100, 100);
@@ -237,7 +245,7 @@ export default function GalaLivePage() {
             <div>
               <div className="text-stone-400 text-sm uppercase tracking-widest mb-1">Total raised</div>
               <div className="text-6xl font-extrabold text-stone-900 tabular-nums">
-                {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(total)}
+                {formatTotal(total)}
               </div>
               <div className="text-stone-400 text-sm mt-1">Goal: $10,000</div>
             </div>
@@ -292,7 +300,7 @@ export default function GalaLivePage() {
             {opState.pledges.length > 0 && (
               <div className="text-xs text-stone-500 bg-stone-50 rounded-lg px-3 py-2 w-full text-center">
                 +{opState.pledges.length} pledge{opState.pledges.length !== 1 ? 's' : ''} (
-                {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(pledgeTotal)})
+                {formatTotal(pledgeTotal)})
               </div>
             )}
           </div>
@@ -301,7 +309,14 @@ export default function GalaLivePage() {
 
       {/* Operator panel */}
       {isOperator && (
-        <div className="fixed bottom-0 inset-x-0 bg-stone-900 text-stone-100 p-5 z-[150] border-t border-stone-700">
+        <div className="fixed inset-x-0 bg-stone-900 text-stone-100 z-[150] border-t border-stone-700" style={{ bottom: 56 }}>
+          <button
+            onClick={() => setPanelOpen((o) => !o)}
+            className="w-full text-xs text-stone-400 hover:text-white py-1.5 text-center border-b border-stone-700"
+          >
+            {panelOpen ? '▼ Operator panel' : '▲ Operator panel'}
+          </button>
+          {panelOpen && <div className="p-5">
           <div className="max-w-4xl mx-auto flex flex-wrap gap-6 items-start">
             {/* Add pledge */}
             <div className="flex-1 min-w-56">
@@ -376,6 +391,7 @@ export default function GalaLivePage() {
               )}
             </div>
           </div>
+          </div>}
         </div>
       )}
     </>
