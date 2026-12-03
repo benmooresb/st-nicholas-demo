@@ -7,6 +7,7 @@ type FRUDonation = {
   currency: string;
   created_at: string;
   anonymous: boolean;
+  comment: string | null;
   supporter: { first_name: string | null; last_name: string | null } | null;
   campaign: { name: string } | null;
 };
@@ -17,6 +18,7 @@ export type DonationItem = {
   amount: string;
   currency: string;
   time: string;
+  comment: string | null;
 };
 
 type Cache = { data: DonationItem[]; ts: number };
@@ -87,7 +89,8 @@ export async function GET() {
       const displayName =
         d.anonymous || (!first && !last) ? 'A kind donor' : `${first} ${last}`.trim();
 
-      donations.push({ id: d.id, displayName, amount: d.amount, currency: d.currency, time: d.created_at });
+      const comment = d.anonymous ? null : (d.comment ?? null);
+      donations.push({ id: d.id, displayName, amount: d.amount, currency: d.currency, time: d.created_at, comment });
     }
 
     if (data.length > 0) cursor = data[data.length - 1].id;
