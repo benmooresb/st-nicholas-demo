@@ -27,7 +27,7 @@ export default function HomePage() {
 
       {/* Goal Meter */}
       <section className="max-w-3xl mx-auto px-6 py-10">
-        <a href="#XZVMLZVZ"></a>
+        <a href="#XMPCXYDM"></a>
       </section>
 
       {/* About */}
@@ -45,14 +45,14 @@ export default function HomePage() {
         ))}
       </section>
 
-      {/* Impact Slider */}
+      {/* Social Proof */}
       <section className="max-w-3xl mx-auto px-6 py-10">
-        <a href="#XNMTGYFS"></a>
+        <a href="#XZZYNRGA"></a>
       </section>
 
-      {/* Fundraisers Button */}
+      {/* Reminder */}
       <section className="max-w-3xl mx-auto px-6 py-10">
-        <a href="#XWPSZDDV"></a>
+        <a href="#XMMYMJYP"></a>
       </section>
 
       {/* News */}
