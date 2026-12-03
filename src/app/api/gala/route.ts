@@ -1,0 +1,98 @@
+import { NextResponse } from 'next/server';
+
+type FRUDonation = {
+  id: string;
+  status: string;
+  amount: string;
+  currency: string;
+  created_at: string;
+  anonymous: boolean;
+  supporter: { first_name: string | null; last_name: string | null } | null;
+  campaign: { name: string } | null;
+};
+
+export type DonationItem = {
+  id: string;
+  displayName: string;
+  amount: string;
+  currency: string;
+  time: string;
+};
+
+type Cache = { data: DonationItem[]; ts: number };
+let cache: Cache | null = null;
+const CACHE_TTL = 5_000;
+
+async function fruFetch(url: string, apiKey: string, retries = 4): Promise<Response> {
+  for (let i = 0; i < retries; i++) {
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+      cache: 'no-store',
+    });
+    if (res.status === 429) {
+      await new Promise((r) => setTimeout(r, 1_000 * 2 ** i));
+      continue;
+    }
+    return res;
+  }
+  throw new Error('Rate limited after retries');
+}
+
+export async function GET() {
+  if (cache && Date.now() - cache.ts < CACHE_TTL) {
+    return NextResponse.json({ donations: cache.data });
+  }
+
+  const apiKey = process.env.FRU_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json({ error: 'FRU_API_KEY not set' }, { status: 500 });
+  }
+
+  const donations: DonationItem[] = [];
+  let cursor: string | null = null;
+  let hasMore = true;
+  const MAX_PAGES = 20;
+
+  for (let page = 0; page < MAX_PAGES && hasMore; page++) {
+    const url = new URL('https://api.fundraiseup.com/v1/donations');
+    url.searchParams.set('livemode', 'false');
+    url.searchParams.set('limit', '100');
+    if (cursor) url.searchParams.set('starting_after', cursor);
+
+    let res: Response;
+    try {
+      res = await fruFetch(url.toString(), apiKey);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (cache) return NextResponse.json({ donations: cache.data, stale: true });
+      return NextResponse.json({ error: msg }, { status: 502 });
+    }
+
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      if (cache) return NextResponse.json({ donations: cache.data, stale: true });
+      return NextResponse.json({ error: body?.error ?? res.statusText, status: res.status }, { status: res.status });
+    }
+
+    const json = await res.json();
+    const data: FRUDonation[] = json.data ?? [];
+    hasMore = json.has_more ?? false;
+
+    for (const d of data) {
+      if (d.status !== 'succeeded') continue;
+      if (!d.campaign?.name?.startsWith('SAPA Test')) continue;
+
+      const first = d.supporter?.first_name ?? '';
+      const last = d.supporter?.last_name ?? '';
+      const displayName =
+        d.anonymous || (!first && !last) ? 'A kind donor' : `${first} ${last}`.trim();
+
+      donations.push({ id: d.id, displayName, amount: d.amount, currency: d.currency, time: d.created_at });
+    }
+
+    if (data.length > 0) cursor = data[data.length - 1].id;
+  }
+
+  cache = { data: donations, ts: Date.now() };
+  return NextResponse.json({ donations });
+}

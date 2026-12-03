@@ -3,12 +3,14 @@
 import { usePathname } from 'next/navigation';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/donate', label: 'Donate' },
-  { href: '/campaign', label: 'Campaign' },
-  { href: '/campaign-embed-test', label: 'Embed Test' },
-  { href: '/api-playground', label: 'API Playground' },
-  { href: '/js-api', label: 'JS API Demo' },
+  { href: '/', label: 'Home', match: '/' },
+  { href: '/donate', label: 'Donate', match: '/donate' },
+  { href: '/campaign', label: 'Campaign', match: '/campaign' },
+  { href: '/campaign-embed-test', label: 'Embed Test', match: '/campaign-embed-test' },
+  { href: '/gala?fundraiseupLivemode=no', label: 'Gala', match: '/gala' },
+  { href: '/gala/live', label: 'Gala Live', match: '/gala/live' },
+  { href: '/api-playground', label: 'API Playground', match: '/api-playground' },
+  { href: '/js-api', label: 'JS API Demo', match: '/js-api' },
 ];
 
 export default function Nav() {
@@ -20,12 +22,12 @@ export default function Nav() {
           ☦ St. Nicholas Orthodox Church
         </a>
         <nav className="flex flex-wrap gap-2 text-sm">
-          {links.map(({ href, label }) => (
+          {links.map(({ href, label, match }) => (
             <a
               key={href}
               href={href}
               className={`px-3 py-1.5 rounded transition-colors ${
-                pathname === href
+                pathname === match
                   ? 'bg-amber-600 text-white'
                   : 'hover:bg-stone-700 text-stone-300 hover:text-white'
               }`}
